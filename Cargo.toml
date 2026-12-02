@@ -1,0 +1,18 @@
+[package]
+name = "ratatui-sys-monitor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A fast, read-only terminal system monitor for CPU, memory, disks, and processes"
+keywords = ["cli", "monitoring", "ratatui", "tui", "system"]
+categories = ["command-line-interface", "system"]
+
+[dependencies]
+ratatui = "0.30.2"
+sysinfo = "0.40.4"
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+opt-level = 3
+strip = true
